@@ -15,28 +15,7 @@ function getFrameUrl(index: number) {
 export default function ScrollyCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const [images, setImages] = useState<HTMLImageElement[]>([]);
-  const [imagesLoaded, setImagesLoaded] = useState(false);
-
-  // Preload images
-  useEffect(() => {
-    let loadedCount = 0;
-    const loadedImages: HTMLImageElement[] = [];
-
-    for (let i = 0; i < FRAME_COUNT; i++) {
-      const img = new Image();
-      img.src = getFrameUrl(i);
-      img.onload = () => {
-        loadedCount++;
-        if (loadedCount === FRAME_COUNT) {
-          setImagesLoaded(true);
-        }
-      };
-      loadedImages.push(img);
-    }
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setImages(loadedImages);
-  }, []);
+  const imagesRef = useRef<HTMLImageElement[]>([]);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -46,13 +25,14 @@ export default function ScrollyCanvas() {
   const frameIndex = useTransform(scrollYProgress, [0, 1], [0, FRAME_COUNT - 1]);
 
   const drawFrame = (index: number) => {
+    const images = imagesRef.current;
     if (!canvasRef.current || images.length === 0) return;
     const canvas = canvasRef.current;
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d", { alpha: false });
     if (!ctx) return;
 
     const img = images[index];
-    if (!img || !img.complete) return;
+    if (!img || !img.complete || img.naturalHeight === 0) return;
 
     // Handle high DPI displays
     const dpr = window.devicePixelRatio || 1;
@@ -83,36 +63,46 @@ export default function ScrollyCanvas() {
       offsetX = (rect.width - drawWidth) / 2;
     }
 
-    ctx.clearRect(0, 0, rect.width, rect.height);
     ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
   };
 
-  // Draw initially once loaded
+  // Preload images
   useEffect(() => {
-    if (imagesLoaded) {
-      drawFrame(0);
+    const loadedImages: HTMLImageElement[] = [];
+
+    for (let i = 0; i < FRAME_COUNT; i++) {
+      const img = new Image();
+      img.src = getFrameUrl(i);
+      // When an image loads, check if it's the currently needed frame and draw it
+      img.onload = () => {
+        const currentFrame = Math.round(frameIndex.get());
+        if (i === currentFrame || i === 0) {
+          requestAnimationFrame(() => drawFrame(currentFrame));
+        }
+      };
+      loadedImages.push(img);
     }
+    
+    imagesRef.current = loadedImages;
+    // Attempt to draw first frame immediately in case it's cached
+    drawFrame(0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [imagesLoaded]);
+  }, []);
 
   // Update canvas on scroll
   useMotionValueEvent(frameIndex, "change", (latest) => {
-    if (imagesLoaded) {
-      requestAnimationFrame(() => drawFrame(Math.round(latest)));
-    }
+    requestAnimationFrame(() => drawFrame(Math.round(latest)));
   });
 
   // Handle resize
   useEffect(() => {
     const handleResize = () => {
-      if (imagesLoaded) {
-        requestAnimationFrame(() => drawFrame(Math.round(frameIndex.get())));
-      }
+      requestAnimationFrame(() => drawFrame(Math.round(frameIndex.get())));
     };
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [imagesLoaded, frameIndex]);
+  }, []);
 
   return (
     <div ref={containerRef} className="relative h-[500vh] w-full bg-[#121212]">
