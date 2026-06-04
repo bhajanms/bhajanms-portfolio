@@ -13,18 +13,18 @@ export default function AboutContent() {
   return (
     <div className="min-h-screen bg-[#121212] pt-32 px-6 md:px-24 flex flex-col md:flex-row gap-12 relative overflow-hidden text-white">
       {/* Background Image Matching Home Page */}
-      <div 
-        className="absolute inset-0 z-0 opacity-30" 
-        style={{ 
-          backgroundImage: "url('/sequence/frame_000_delay-0.062s.webp')", 
-          backgroundSize: "cover", 
+      <div
+        className="absolute inset-0 z-0 opacity-30"
+        style={{
+          backgroundImage: "url('/sequence/frame_000_delay-0.062s.webp')",
+          backgroundSize: "cover",
           backgroundPosition: "center",
           filter: "blur(24px)"
-        }} 
+        }}
       />
       {/* Background Glow */}
       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-600/20 rounded-full blur-[120px] pointer-events-none z-0" />
-      
+
       {/* Left Column: About Info */}
       <div className="w-full md:w-1/2 flex flex-col justify-center z-10">
         <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-8 flex gap-4">
@@ -49,23 +49,21 @@ export default function AboutContent() {
 
         {/* Buttons */}
         <div className="flex flex-wrap gap-4">
-          <button 
+          <button
             onClick={() => toggleSlide("skills")}
-            className={`px-8 py-3 rounded-lg font-medium transition-all duration-300 ${
-              activeSlide === "skills" 
-                ? "bg-[#8b5cf6] text-white shadow-[0_0_20px_rgba(139,92,246,0.4)]" 
+            className={`px-8 py-3 rounded-lg font-medium transition-all duration-300 ${activeSlide === "skills"
+                ? "bg-[#8b5cf6] text-white shadow-[0_0_20px_rgba(139,92,246,0.4)]"
                 : "bg-white/10 text-gray-200 hover:bg-white/20"
-            }`}
+              }`}
           >
             Skills
           </button>
-          <button 
+          <button
             onClick={() => toggleSlide("education")}
-            className={`px-8 py-3 rounded-lg font-medium transition-all duration-300 ${
-              activeSlide === "education" 
-                ? "bg-[#8b5cf6] text-white shadow-[0_0_20px_rgba(139,92,246,0.4)]" 
+            className={`px-8 py-3 rounded-lg font-medium transition-all duration-300 ${activeSlide === "education"
+                ? "bg-[#8b5cf6] text-white shadow-[0_0_20px_rgba(139,92,246,0.4)]"
                 : "bg-white/10 text-gray-200 hover:bg-white/20"
-            }`}
+              }`}
           >
             Education
           </button>
@@ -79,13 +77,13 @@ export default function AboutContent() {
             <motion.div
               key="skills"
               initial={{ opacity: 0, x: "50vw", y: "-50vh", rotate: 720, scaleY: 0.02, scaleX: 0.3 }}
-              animate={{ 
-                opacity: [0, 1, 1, 1], 
-                x: ["50vw", "0vw", "0vw", "0vw"], 
-                y: ["-50vh", "0vh", "0vh", "0vh"], 
-                rotate: [720, -10, 0, 0], 
-                scaleX: [0.3, 0.8, 0.8, 1], 
-                scaleY: [0.02, 0.02, 0.02, 1] 
+              animate={{
+                opacity: [0, 1, 1, 1],
+                x: ["50vw", "0vw", "0vw", "0vw"],
+                y: ["-50vh", "0vh", "0vh", "0vh"],
+                rotate: [720, -10, 0, 0],
+                scaleX: [0.3, 0.8, 0.8, 1],
+                scaleY: [0.02, 0.02, 0.02, 1]
               }}
               exit={{ opacity: 0, transition: { duration: 0.3, ease: "easeOut" } }}
               transition={{ duration: 1.2, times: [0, 0.4, 0.5, 1], ease: "easeInOut" }}
@@ -124,13 +122,13 @@ export default function AboutContent() {
             <motion.div
               key="education"
               initial={{ opacity: 0, x: "50vw", y: "-50vh", rotate: 720, scaleY: 0.02, scaleX: 0.3 }}
-              animate={{ 
-                opacity: [0, 1, 1, 1], 
-                x: ["50vw", "0vw", "0vw", "0vw"], 
-                y: ["-50vh", "0vh", "0vh", "0vh"], 
-                rotate: [720, -10, 0, 0], 
-                scaleX: [0.3, 0.8, 0.8, 1], 
-                scaleY: [0.02, 0.02, 0.02, 1] 
+              animate={{
+                opacity: [0, 1, 1, 1],
+                x: ["50vw", "0vw", "0vw", "0vw"],
+                y: ["-50vh", "0vh", "0vh", "0vh"],
+                rotate: [720, -10, 0, 0],
+                scaleX: [0.3, 0.8, 0.8, 1],
+                scaleY: [0.02, 0.02, 0.02, 1]
               }}
               exit={{ opacity: 0, transition: { duration: 0.3, ease: "easeOut" } }}
               transition={{ duration: 1.2, times: [0, 0.4, 0.5, 1], ease: "easeInOut" }}
@@ -142,13 +140,13 @@ export default function AboutContent() {
                 <div className="flex flex-col">
                   <div className="flex justify-between items-start">
                     <span className="font-bold text-gray-100 text-base md:text-lg">Government Engineering College, Idukki</span>
-                    <span className="font-bold text-gray-100 whitespace-nowrap text-sm md:text-base">Oct. 2022 – Present</span>
+                    <span className="font-bold text-gray-100 whitespace-nowrap text-sm md:text-base">Oct. 2022 – May. 2026</span>
                   </div>
                   <div className="flex justify-between items-start mt-1">
                     <span className="italic text-gray-400">Bachelor of Technology in Information Technology</span>
                     <span className="italic text-gray-400 text-right">Idukki, Kerala</span>
                   </div>
-                  <div className="mt-2">CGPA: 7.21</div>
+                  <div className="mt-2">CGPA: 7.42</div>
                 </div>
 
                 <div className="flex flex-col">
