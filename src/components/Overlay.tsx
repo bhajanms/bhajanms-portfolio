@@ -36,7 +36,7 @@ export default function Overlay() {
             BHAJAN M S
           </h1>
           <p className="mt-4 text-xl md:text-2xl text-gray-300 font-light tracking-wide max-w-md">
-            B.Tech Graduate & Full-Stack Developer.
+            B.Tech Graduate & Software Engineer.
           </p>
         </motion.div>
       </div>
@@ -51,7 +51,7 @@ export default function Overlay() {
             AI & Full-Stack Development.
           </h2>
           <p className="mt-4 text-lg md:text-xl text-gray-400 font-light leading-relaxed">
-            Driven IT student skilled in AI, Deep Learning, React, Next.js, and Node.js. Proficient in Python, Flutter, and Flask, with strong problem-solving skills.
+           Driven Information Technology graduate skilled in C, C++, Python, Data Structures & Algorithms, React, SQL, and AI/ML technologies.
           </p>
         </motion.div>
       </div>

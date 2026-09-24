@@ -61,7 +61,7 @@ export default function ContactContent() {
         <div className="flex flex-col items-center gap-6 mb-12">
           <a href="mailto:msbhajan2003@gmail.com" className="flex items-center gap-3 text-gray-300 hover:text-[#a78bfa] transition-colors text-lg">
             <Mail className="w-5 h-5 text-[#a78bfa]" />
-            msbhajan2003@gmail.com
+            createlogbhajan@gmail.com
           </a>
 
           <a href="tel:+919846800619" className="flex items-center gap-3 text-gray-300 hover:text-[#a78bfa] transition-colors text-lg">
@@ -85,7 +85,7 @@ export default function ContactContent() {
 
         {/* Download CV Button */}
         <a
-          href="/resume.pdf"
+          href="/bhajan cv edited.pdf"
           download="Bhajan_Resume.pdf"
           className="flex items-center gap-2 px-6 py-3 bg-transparent border border-white/20 rounded-lg text-white hover:bg-white/5 hover:border-white/40 transition-all mb-16"
         >

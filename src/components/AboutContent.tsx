@@ -44,7 +44,7 @@ export default function AboutContent() {
           </motion.span>
         </h1>
         <p className="text-lg md:text-xl text-gray-300 font-light leading-relaxed mb-10 max-w-xl text-left md:text-justify">
-          Driven Information Technology student skilled in AI, Deep Learning, and full-stack development (React, Next.js, Node.js), with experience building real-world solutions like a &quot;Wi-Fi CSI-based Human Activity Recognition system&quot; and &quot;Way-Made&quot;, a mobile platform empowering homemakers through digital services and networking. Proficient in Python, modern technologies and basic working knowledge in flutter, flask and with strong problem-solving and application development skills.
+          Information Technology graduate with a strong foundation in software development, programming, and application development. Experienced in building practical projects, including a Wi-Fi CSI-based Human Activity Recognition system and a digital empowerment platform for homemakers. Skilled in C, C++, Python, Data Structures & Algorithms, React,SQL,AI/ML technologies, with the ability to use modern development tools and AI-assisted technologies for faster development, efficient deployment, and scalable solutions. Strong problem-solving, teamwork, leadership, and project execution skills, with a focus on developing reliable and user-friendly applications.
         </p>
 
         {/* Buttons */}
@@ -94,7 +94,7 @@ export default function AboutContent() {
               <div className="flex flex-col md:flex-row gap-8 text-gray-300 text-[15px] leading-relaxed">
                 <div className="flex-1 space-y-6">
                   <div>
-                    <span className="font-bold text-gray-100">Languages:</span> Python, C, HTML, CSS, R, Java script(basics and can freely use with help of AI)
+                    <span className="font-bold text-gray-100">Languages:</span> Python, C, HTML, CSS, R, C++, DataStructure and Algorithm, AI
                   </div>
                   <div>
                     <span className="font-bold text-gray-100">Frameworks:</span> React, Next.js, Node.js, postman, TailwindCSS, Flutter, Flask(basics and can freely use with help of AI)
@@ -110,9 +110,9 @@ export default function AboutContent() {
                   <div>
                     <span className="font-bold text-gray-100">Dev Tools:</span> GitHub, VS Code, Antigravity
                   </div>
-                  <div>
+                  {/*<div>
                     <span className="font-bold text-gray-100">DL/ML:</span> CNN-GRU, LSTM
-                  </div>
+                  </div>*/}
                 </div>
               </div>
             </motion.div>
